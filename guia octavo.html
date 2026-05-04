@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Estudio Autónomo - Grado 8°</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f4f1eb;
+            --surface: #ffffff;
+            --accent: #c0392b;
+            --accent-light: #e74c3c;
+            --accent-glow: rgba(192, 57, 43, 0.08);
+            --green: #1e6b45;
+            --green-light: #27ae60;
+            --gold: #d4a017;
+            --gold-light: #f0c040;
+            --navy: #1a2744;
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #7a7a7a;
+            --border: #e0dcd4;
+            --border-strong: #c8c3b8;
+            --section-bg: #faf8f4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .document-wrapper {
+            max-width: 860px;
+            margin: 0 auto;
+            background: var(--surface);
+            min-height: 100vh;
+            box-shadow: 0 0 80px rgba(0,0,0,0.06);
+        }
+
+        /* ═══════════ COVER ═══════════ */
+        .cover {
+            background: linear-gradient(135deg, var(--navy) 0%, #2c3e6b 40%, var(--accent) 100%);
+            color: white;
+            padding: 60px 50px 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .cover::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+        }
+
+        .cover-institution {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            opacity: 0.7;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .cover-school {
+            font-family: 'DM Serif Display', serif;
+            font-size: 22px;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            border-left: 3px solid var(--gold);
+            padding-left: 14px;
+        }
+
+        .cover-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 36px;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .cover-subtitle {
+            font-size: 16px;
+            opacity: 0.8;
+            font-weight: 300;
+            margin-bottom: 35px;
+            max-width: 500px;
+        }
+
+        .cover-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 30px;
+            font-size: 13px;
+            background: rgba(255,255,255,0.07);
+            border-radius: 10px;
+            padding: 18px 22px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .cover-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cover-meta-label {
+            opacity: 0.6;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            min-width: 60px;
+        }
+
+        .cover-meta-value {
+            font-weight: 400;
+        }
+
+        /* ═══════════ CONTENT AREA ═══════════ */
+        .content {
+            padding: 45px 50px 60px;
+        }
+
+        /* ═══════════ SECTIONS ═══════════ */
+        .section {
+            margin-bottom: 45px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .section-number {
+            font-family: 'DM Serif Display', serif;
+            font-size: 32px;
+            color: var(--accent);
+            line-height: 1;
+            min-width: 40px;
+        }
+
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 22px;
+            color: var(--navy);
+            line-height: 1.3;
+        }
+
+        .section-intro {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            padding: 14px 18px;
+            background: var(--section-bg);
+            border-radius: 8px;
+            border-left: 3px solid var(--gold);
+            font-style: italic;
+        }
+
+        /* ═══════════ HOURS ═══════════ */
+        .hour-block {
+            margin-bottom: 35px;
+            padding: 24px;
+            background: var(--section-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .hour-badge {
+            position: absolute;
+            top: -12px;
+            left: 24px;
+            background: var(--accent);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 5px 16px;
+            border-radius: 20px;
+        }
+
+        .hour-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 18px;
+            color: var(--navy);
+            margin-top: 8px;
+            margin-bottom: 14px;
+        }
+
+        /* ═══════════ ACTIVITY BOXES ═══════════ */
+        .activity-box {
+            background: white;
+            border-radius: 10px;
+            padding: 20px 22px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+            transition: box-shadow 0.2s ease;
+        }
+
+        .activity-box:hover {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+
+        .activity-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            padding: 4px 12px;
+            border-radius: 4px;
+        }
+
+        .label-intro {
+            background: #eaf4fb;
+            color: #1a6fa0;
+        }
+
+        .label-lectura {
+            background: #f0f7e6;
+            color: #3d7a1a;
+        }
+
+        .label-concepto {
+            background: #fef6e6;
+            color: #a07010;
+        }
+
+        .label-actividad {
+            background: #fde8e8;
+            color: #b03030;
+        }
+
+        .label-dua {
+            background: #ede8fb;
+            color: #6a3db5;
+        }
+
+        .label-reflexion {
+            background: #e8fbf4;
+            color: #1a8060;
+        }
+
+        .activity-box h4 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 15px;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .activity-box p, .activity-box li {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .activity-box ul, .activity-box ol {
+            padding-left: 20px;
+            margin-top: 8px;
+        }
+
+        .activity-box li {
+            margin-bottom: 6px;
+        }
+
+        /* ═══════════ READING BOX ═══════════ */
+        .reading-box {
+            background: linear-gradient(135deg, #faf9f6, #f5f2ec);
+            border-radius: 10px;
+            padding: 22px 24px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.85;
+            position: relative;
+        }
+
+        .reading-box::before {
+            content: '"';
+            position: absolute;
+            top: 8px;
+            left: 14px;
+            font-family: 'DM Serif Display', serif;
+            font-size: 60px;
+            color: var(--accent);
+            opacity: 0.12;
+            line-height: 1;
+        }
+
+        .reading-box p {
+            margin-bottom: 12px;
+            text-indent: 0;
+        }
+
+        .reading-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .reading-source {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: right;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* ═══════════ CONCEPT CARDS ═══════════ */
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .concept-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 18px;
+            border-top: 3px solid var(--gold);
+        }
+
+        .concept-card h5 {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .concept-card p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ═══════════ QUESTIONS ═══════════ */
+        .question-block {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin-bottom: 12px;
+        }
+
+        .question-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+
+        .question-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .question-lines {
+            border-bottom: 1px dashed var(--border);
+            height: 28px;
+        }
+
+        /* ═══════════ DUA BOX ═══════════ */
+        .dua-box {
+            background: linear-gradient(135deg, #f5f0ff, #ede8fb);
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin-bottom: 16px;
+            border: 1px solid #ddd4f0;
+        }
+
+        .dua-box h4 {
+            font-size: 13px;
+            font-weight: 700;
+            color: #5a30a0;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dua-box p, .dua-box li {
+            font-size: 13px;
+            color: #4a3580;
+            line-height: 1.7;
+        }
+
+        .dua-box ul {
+            padding-left: 18px;
+            margin-top: 6px;
+        }
+
+        .dua-box li {
+            margin-bottom: 4px;
+        }
+
+        /* ═══════════ TEST SECTION ═══════════ */
+        .test-section {
+            margin-top: 50px;
+            padding-top: 40px;
+            border-top: 3px solid var(--navy);
+        }
+
+        .test-header {
+            background: linear-gradient(135deg, var(--navy), #2c3e6b);
+            color: white;
+            padding: 28px 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .test-header h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 26px;
+            margin-bottom: 6px;
+        }
+
+        .test-header p {
+            font-size: 13px;
+            opacity: 0.75;
+        }
+
+        .test-question {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px 26px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .test-question::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--accent);
+            border-radius: 12px 0 0 12px;
+        }
+
+        .test-q-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            color: white;
+            background: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            margin-bottom: 12px;
+        }
+
+        .test-context {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            background: var(--section-bg);
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            line-height: 1.75;
+            border-left: 3px solid var(--border-strong);
+        }
+
+        .test-q-text {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 14px;
+            line-height: 1.6;
+        }
+
+        .test-options {
+            list-style: none;
+            padding: 0;
+        }
+
+        .test-options li {
+            font-size: 13.5px;
+            padding: 10px 16px;
+            margin-bottom: 6px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+
+        .test-options li:hover {
+            background: var(--accent-glow);
+            border-color: var(--accent);
+            color: var(--text-primary);
+        }
+
+        .test-options li .option-letter {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            color: var(--accent);
+            margin-right: 8px;
+        }
+
+        /* ═══════════ FOOTER ═══════════ */
+        .doc-footer {
+            background: var(--section-bg);
+            padding: 25px 50px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .doc-footer p {
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* ═══════════ TABLE ═══════════ */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0;
+            font-size: 13px;
+        }
+
+        .info-table th {
+            background: var(--navy);
+            color: white;
+            padding: 10px 14px;
+            text-align: left;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .info-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .info-table tr:nth-child(even) td {
+            background: var(--section-bg);
+        }
+
+        /* ═══════════ TIMELINE ═══════════ */
+        .timeline {
+            position: relative;
+            padding-left: 28px;
+            margin: 16px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 4px;
+            bottom: 4px;
+            width: 2px;
+            background: var(--border-strong);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        .timeline-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 0.5px;
+        }
+
+        .timeline-text {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ═══════════ HIGHLIGHT ═══════════ */
+        .highlight {
+            background: linear-gradient(180deg, transparent 60%, rgba(212, 160, 23, 0.2) 60%);
+            font-weight: 600;
+        }
+
+        strong {
+            color: var(--text-primary);
+        }
+
+        /* ═══════════ RESPONSIVE ═══════════ */
+        @media (max-width: 700px) {
+            .cover {
+                padding: 35px 24px;
+            }
+            .cover-title {
+                font-size: 26px;
+            }
+            .cover-meta {
+                grid-template-columns: 1fr;
+            }
+            .content {
+                padding: 30px 24px;
+            }
+            .concepts-grid {
+                grid-template-columns: 1fr;
+            }
+            .doc-footer {
+                padding: 20px 24px;
+            }
+        }
+
+        /* ═══════════ PRINT ═══════════ */
+        @media print {
+            body {
+                background: white;
+            }
+            .document-wrapper {
+                box-shadow: none;
+            }
+            .test-options li:hover {
+                background: transparent;
+                border-color: var(--border);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="document-wrapper">
+
+    <!-- ════════════════ COVER ════════════════ -->
+    <header class="cover">
+        <div class="cover-institution">Institución Educativa</div>
+        <div class="cover-school">Rafael Uribe Uribe</div>
+        <h1 class="cover-title">Colonia, Mestizaje y Territorio</h1>
+        <p class="cover-subtitle">Guía de estudio autónomo para comprender la formación colonial de Antioquia, Medellín y Colombia: economía, instituciones, geografía y diversidad étnica.</p>
+        <div class="cover-meta">
+            <div class="cover-meta-item">
+                <span class="cover-meta-label">Área</span>
+                <span class="cover-meta-value">Ciencias Sociales</span>
+            </div>
+            <div class="cover-meta-item">
+                <span class="cover-meta-label">Grado</span>
+                <span class="cover-meta-value">Octavo (8.°)</span>
+            </div>
+            <div class="cover-meta-item">
+                <span class="cover-meta-label">Docente</span>
+                <span class="cover-meta-value">Carlos Andrés Caro Taborda</span>
+            </div>
+            <div class="cover-meta-item">
+                <span class="cover-meta-label">Duración</span>
+                <span class="cover-meta-value">4 horas de estudio autónomo</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ════════════════ CONTENT ════════════════ -->
+    <main class="content">
+
+        <!-- INTRODUCCIÓN -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">0</span>
+                <h2 class="section-title">Introducción a la guía</h2>
+            </div>
+            <div class="section-intro">
+                Esta guía invita al estudiante a explorar cómo se construyó la sociedad colonial en Colombia, con énfasis en Antioquia y Medellín. A lo largo de cuatro horas de trabajo autónomo, se abordarán los procesos de mestizaje cultural y étnico, los sistemas económicos coloniales, las instituciones que dejaron huella y la geografía histórica que moldeó la región. Cada hora incluye lecturas, conceptos clave y actividades diseñadas bajo los principios del Diseño Universal para el Aprendizaje (DUA), garantizando múltiples formas de acceder, comprender y demostrar el conocimiento.
+            </div>
+
+            <div class="dua-box">
+                <h4>Diseño Universal para el Aprendizaje (DUA) — Presente en toda la guía</h4>
+                <p>Esta guía se construye bajo los tres principios del DUA:</p>
+                <ul>
+                    <li><strong>Múltiples formas de representación:</strong> textos, esquemas, líneas de tiempo, mapas conceptuales y tablas comparativas.</li>
+                    <li><strong>Múltiples formas de acción y expresión:</strong> preguntas abiertas, análisis de fuentes, elaboración de mapas, producción escrita y opciones creativas.</li>
+                    <li><strong>Múltiples formas de implicación:</strong> preguntas generadoras que conectan con la vida cotidiana del estudiante, reflexiones personales y retos progresivos.</li>
+                </ul>
+            </div>
+
+            <table class="info-table">
+                <thead>
+                    <tr>
+                        <th>Hora</th>
+                        <th>Tema central</th>
+                        <th>Tiempo estimado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Hora 1</strong></td>
+                        <td>Mestizaje cultural y étnico en Antioquia, Medellín y Colombia</td>
+                        <td>60 minutos</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hora 2</strong></td>
+                        <td>Sistemas económicos coloniales y territoriales en Colombia</td>
+                        <td>60 minutos</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hora 3</strong></td>
+                        <td>Instituciones coloniales y su legado local</td>
+                        <td>60 minutos</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hora 4</strong></td>
+                        <td>Geografía histórica de Antioquia y Medellín</td>
+                        <td>60 minutos</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- ════════════════ HORA 1 ════════════════ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">1</span>
+                <h2 class="section-title">Mestizaje cultural y étnico en Antioquia, Medellín y Colombia</h2>
+            </div>
+
+            <!-- Actividad generadora -->
+            <div class="hour-block">
+                <div class="hour-badge">Hora 1 — 60 min</div>
+                <h3 class="hour-title">Punto de partida: ¿quiénes somos hoy?</h3>
+
+                <div class="activity-box">
+                    <span class="activity-label label-intro">Actividad generadora</span>
+                    <h4>Reflexión inicial — El espejo de la identidad</h3>
+                    <p>Antes de leer, el estudiante debe responder en su cuaderno las siguientes preguntas. No hay respuestas incorrectas; lo importante es pensar con honestidad:</p>
+                    <ol>
+                        <li>¿Alguna vez ha pensado de dónde vienen los apellidos de su familia? ¿Son españoles, indígenas, o de otro origen?</li>
+                        <li>¿En su barrio o colegio conoce personas que se reconozcan como afrodescendientes, indígenas o de otra ascendencia diferente a la suya?</li>
+                        <li>¿Cree que la cultura paisa es igual en todo Antioquia o hay diferencias entre municipios? ¿Por qué?</li>
+                        <li>Si pudiera describir la identidad de Medellín en tres palabras, ¿cuáles serían y por qué?</li>
+                    </ol>
+                </div>
+
+                <!-- Lectura -->
+                <div class="activity-box">
+                    <span class="activity-label label-lectura">Lectura 1</span>
+                    <h4>El encuentro de mundos: indígenas, españoles y africanos</h4>
+                </div>
+
+                <div class="reading-box">
+                    <p>Cuando los españoles llegaron al territorio que hoy conocemos como Colombia, encontraron una gran diversidad de pueblos indígenas. En la región que corresponde a la actual Antioquia habitaban grupos como los <strong>abeorres</strong> (también llamados tahamíes), los <strong>nutabes</strong> y los <strong>catíos</strong>, organizados en cacicazgos con sistemas propios de gobierno, agricultura y comercio.</p>
+                    <p>La colonización española del siglo XVI transformó radicalmente estas sociedades. Los conquistadores impusieron nuevas formas de organización social, religión católica y un sistema de castas que jerarquizaba a las personas según su origen étnico: españoles peninsulares en la cima, criollos (hijos de españoles nacidos en América) en un segundo nivel, mestizos (hijos de español e indígena) más abajo, indígenas sometidos, y africanos esclavizados en el nivel más bajo de la jerarquía.</p>
+                    <p>En Antioquia, el proceso de mestizaje fue particularmente complejo. Los primeros colonizadores españoles llegaron principalmente desde el suroeste de la península ibérica (Andalucía, Extremadura, Castilla) y desde otras regiones del Nuevo Reino de Granada. Se mezclaron con mujeres indígenas, dando origen a una población mestiza que, con el tiempo, se convirtió en mayoría. Los africanos esclavizados fueron traídos para trabajar en las minas de oro, especialmente en el río Cauca y en zonas como Buriticá, Zaragoza y Remedios, aportando elementos fundamentales a la cultura regional.</p>
+                    <p>En Medellín, fundada oficialmente en 1616 por Francisco de Campuzano en el valle de Aburrá, la población colonial fue desde el inicio una mezcla. Los indígenas del valle —provenientes de grupos como los <strong>nutabes</strong> y los <strong>yamesíes</strong>— convivieron con españoles, mestizos y una minoría de africanos libres y esclavizados. Esta convivencia forzada generó una cultura nueva, distinta a cada uno de sus componentes originales.</p>
+                    <p>El <strong>mestizaje</strong> no fue solo un proceso biológico, sino profundamente cultural. Las lenguas indígenas influyeron en el español hablado en la región, la gastronomía combinó ingredientes europeos, americanos y africanos, y las tradiciones religiosas fusionaron el catolicismo con creencias indígenas y africanas. Sin embargo, este proceso no fue armónico: estuvo marcado por la violencia, la dominación y la desigualdad.</p>
+                    <div class="reading-source">Adaptado de textos de historia colonial antioqueña para fines educativos.</div>
+                </div>
+
+                <!-- Conceptos clave -->
+                <div class="activity-box">
+                    <span class="activity-label label-concepto">Conceptos clave</span>
+                    <h4>Términos esenciales de esta hora</h4>
+                </div>
+
+                <div class="concepts-grid">
+                    <div class="concept-card">
+                        <h5>Mestizaje</h5>
+                        <p>Proceso de mezcla biológica y cultural entre grupos étnicos diferentes. En Colombia, se refiere principalmente a la unión entre españoles e indígenas durante la Colonia, y más ampliamente a la fusión de tradiciones europeas, americanas y africanas.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h5>Sistema de castas</h5>
+                        <p>Clasificación social colonial que jerarquizaba a las personas según su origen racial: españoles, criollos, mestizos, mulatos, zambos, indígenas y negros. Determinaba derechos, obligaciones y acceso a cargos públicos.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h5>Criollos</h5>
+                        <p>Hijos de españoles nacidos en América. Aunque tenían privilegios, estaban por debajo de los peninsulares en la jerarquía colonial. Muchos líderes de la independencia eran criollos.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h5>Diversidad étnica</h5>
+                        <p>Variedad de grupos humanos con características culturales, lingüísticas y de autoidentificación distintas. Colombia es uno de los países más diversos de América Latina, con pueblos indígenas, comunidades afrocolombianas, raizales, rom y una amplia población mestiza.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h5>Encomienda</h5>
+                        <p>Institución colonial mediante la cual la Corona asignaba grupos de indígenas a un español (encomendero) para su evangelización y tributo. En la práctica, significó trabajo forzado y abusos sistemáticos.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h5>Sincretismo cultural</h5>
+                        <p>Fusión de elementos culturales de distintos orígenes en una nueva manifestación. Ejemplo: la celebración de la Semana Santa con rituales que combinan tradición católica española con simbolismos indígenas.</p>
+                    </div>
+                </div>
+
+                <!-- Actividad práctica -->
+                <div class="activity-box">
+                    <span class="activity-label label-actividad">Actividad práctica</span>
+                    <h4>Análisis y producción</h4>
+                    <p><strong>Actividad A — Línea de tiempo personal del mestizaje:</strong> El estudiante debe crear una línea de tiempo en su cuaderno con al menos 5 hitos del proceso de mestizaje en Colombia, desde la llegada de los españoles (1499-1500) hasta la abolición de la esclavitud (1851). Cada hito debe incluir: fecha, evento y una breve explicación de cómo afectó la composición étnica del país.</p>
+                    <p><strong>Actividad B — Análisis del sistema de castas:</strong> Observando el siguiente esquema, responder las preguntas:</p>
+                    <ul>
+                        <li>¿Por qué los criollos, siendo hijos de españoles, no tenían los mismos privilegios que los peninsulares?</li>
+                        <li>¿De qué manera el sistema de castas influye todavía en las desigualdades sociales de Colombia?</li>
+                        <li>¿Qué papel jugaban los mestizos y mulatos en la sociedad colonial? ¿Podían acceder a educación o cargos públicos?</li>
+                    </ul>
+                    <p><strong>Actividad C — Mapa de la diversidad (opcional, actividad creativa):</strong> Dibuje un mapa sencillo de Antioquia y ubique al menos tres municipios. Para cada uno, investigue y anote qué grupos étnicos habitaron esa zona durante la Colonia y qué elementos culturales de esos grupos se conservan hoy.</p>
+                </div>
+
+                <!-- DUA -->
+                <div class="dua-box">
+                    <h4>Estrategias DUA para esta hora</h4>
+                    <ul>
+                        <li><strong>Representación:</strong> la lectura combina narrativa histórica con esquemas conceptuales y preguntas guiadas para distintos estilos de aprendizaje.</li>
+                        <li><strong>Acción y expresión:</strong> el estudiante puede demostrar comprensión mediante texto escrito, líneas de tiempo visuales o mapas creativos.</li>
+                        <li><strong>Implicación:</strong> la actividad generadora conecta la historia colonial con la identidad personal del estudiante, generando motivación intrínseca.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════════ HORA 2 ════════════════ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">2</span>
+                <h2 class="section-title">Sistemas económicos coloniales y territoriales en Colombia</h2>
+            </div>
+
+            <div class="hour-block">
+                <div class="hour-badge">Hora 2 — 60 min</div>
+                <h3 class="hour-title">El oro, la tierra y el trabajo forzado</h3>
+
+                <div class="activity-box">
+                    <span class="activity-label label-intro">Actividad generadora</span>
+                    <h4>Imagina que vives en la Colonia...</h4>
+                    <p>El estudiante debe leer la siguiente situación y responder en su cuaderno:</p>
+                    <p><em>"Es el año 1650. Eres un joven mestizo que vive en una pequeña población del norte de Antioquia. Tu madre es indígena y tu padre un minero español de origen humilde. Un día, un rico encomendero te ofrece trabajar en las minas de Buriticá a cambio de comida y un lugar para dormir. No tienes alternativas laborales claras."</em></p>
+                    <ol>
+                        <li>¿Aceptarías la propuesta? ¿Por qué sí o por qué no?</li>
+                        <li>¿Qué condiciones crees que tendrías como trabajador?</li>
+                        <li>¿Quiénes más podrían estar trabajando contigo en las minas?</li>
+                    </ol>
+                </div>
+
+                <div class="activity-box">
+                    <span class="activity-label label-lectura">Lectura 2</span>
+                    <h4>La economía colonial: minería, agricultura y comercio</h4>
+                </div>
+
+                <div class="reading-box">
+                    <p>La economía del Virreinato de la Nueva Granada (que incluía el territorio de la actual Colombia) se organizó en torno a tres pilares fundamentales: la <strong>minería</strong>, la <strong>agricultura</strong> y el <strong>comercio controlado</strong> por la Corona española.</p>
+                    <p><strong>La minería de oro en Antioquia:</strong> Antioquia fue una de las regiones más importantes del Nuevo Reino de Granada en producción de oro. Desde mediados del siglo XVI, se descubrieron ricos yacimientos en el río Cauca, en zonas como Buriticá (considerada la montaña de oro más rica de la Colonia), Zaragoza, Remedios, Cáceres y Zaragoza. La Corona española estableció el <strong>quinto real</strong>: un impuesto del 20% sobre todo el oro extraído, que debía enviarse a la península ibérica.</p>
+                    <p>El trabajo en las minas se realizaba bajo distintas modalidades: la <strong>encomienda</strong> obligaba a los indígenas a trabajar para un español; la <strong>mita</strong> (adaptación del sistema inca, aplicada con variaciones) turnaba a los indígenas en labores mineras; y la <strong>esclavitud africana</strong> trajo miles de personas secuestradas de África Occidental y Central para trabajar en las minas bajo condiciones inhumanas. Los esclavizados realizaban el trabajo más pesado: zambullirse en los ríos, cargar pesadas piedras y operar los molinos de oro.</p>
+                    <p><strong>La agricultura y la ganadería:</strong> Paralelamente a la minería, se desarrollaron haciendas agrícolas y ganaderas. En el Valle de Aburrá (actual área metropolitana de Medellín), los colonos españoles establecieron fincas que producían caña de azúcar, tabaco, cacao y alimentos para el consumo local. La ganadería se expandió por los valles interiores, transformando los paisajes y desplazando a las comunidades indígenas de sus territorios ancestrales.</p>
+                    <p><strong>El sistema comercial:</strong> La Corona impuso un <strong>monopolio comercial</strong>: solo se podía comerciar con España a través de puertos autorizados (como Cartagena de Indias). Esto generó un contrabando intenso, especialmente en las zonas alejadas del control real, como muchas áreas de Antioquia. Los comerciantes locales, llamados <strong>aviadores</strong>, financiaban las expediciones mineras y controlaban el abastecimiento de las zonas productivas.</p>
+                    <p>Este sistema económico dejó profundas huellas: la concentración de la tierra en pocas manos, la dependencia de la exportación de materias primas y las desigualdades sociales heredadas de la Colonia siguen siendo temas vigentes en la Colombia actual.</p>
+                    <div class="reading-source">Adaptado de textos sobre historia económica colonial colombiana para fines educativos.</div>
+                </div>
+
+                <div class="activity-box">
+                    <span class="activity-label label-concepto">Conceptos clave</span>
+                    <h4>Términos esenciales de esta hora</h4>
+                </div>
+
+                <div class="concepts-grid">
+                    <div class="concept-card">
+                        <h5>Quinto real</h5>
+                        <p>Impuesto del 20% sobre los metales preciosos extraídos en las colonias, que pertenecía directamente a la Corona española. Era uno de los principales mecanismos de extracción de riqueza colonial.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h5>Mita colonial</h5>
+                        <p>Sistema de trabajo forzado por turnos al que eran sometidos los indígenas. A diferencia de la mita andina prehispánica, la versión colonial era coercitiva y causó despoblamiento, enfermedades y muerte.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h5>Aviadores</h5>
+                        <p>Comerciantes coloniales que financiaban las expediciones mineras, adelantaban mercancías y herramientas a los mineros, y luego se quedaban con gran parte del oro extraído. Controlaban el crédito y el comercio en la región.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h5>Monopolio comercial</h5>
+                        <p>Sistema por el cual la Corona española restringía el comercio de sus colonias exclusivamente con la metrópoli, a través de puertos y rutas autorizadas. Generaba precios altos, escasez y contrabando.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h5>Hacienda colonial</h5>
+                        <p>Gran extensión de tierra propiedad de un español o criollo, dedicada a la agricultura o ganadería, que utilizaba mano de obra indígena o esclavizada. Fue la unidad básica de producción agraria colonial.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h5>Esclavitud africana</h5>
+                        <p>Sistema de explotación que trasladó forzosamente millones de personas de África a América. En Colombia, los esclavizados fueron fundamentales en la minería de oro, la agricultura y el servicio doméstico.</p>
+                    </div>
+                </div>
+
+                <div class="activity-box">
+                    <span class="activity-label label-actividad">Actividad práctica</span>
+                    <h4>Análisis y producción</h4>
+                    <p><strong>Actividad A — Tabla comparativa de sistemas de trabajo:</strong> Elabore una tabla con tres columnas (encomienda, mita, esclavitud) donde compare: definición, grupo afectado, tipo de trabajo, duración y consecuencias sociales.</p>
+                    <p><strong>Actividad B — Análisis de fuente:</strong> Lea el siguiente fragmento y responda las preguntas:</p>
+                    <p><em>"Los negros que trabajan en las minas de Antioquia están en continua fatiga, metidos en el agua hasta la cintura, y padecen tanto frío que muchos mueren de enfermedades pulmonares. Los amos los hacen trabajar de sol a sol sin más descanso que la comida."</em> — Relato de un viajero del siglo XVIII.</p>
+                    <ul>
+                        <li>¿Qué tipo de trabajo describe el texto?</li>
+                        <li>¿Qué condiciones de vida refleja para los africanos esclavizados?</li>
+                        <li>¿Por qué la Corona y los colonos preferían mano de obra esclavizada para las minas?</li>
+                        <li>¿De qué manera este sistema económico influyó en la distribución actual de la riqueza en Colombia?</li>
+                    </ul>
+                    <p><strong>Actividad C — Reflexión conectada al presente:</strong> ¿Conoce el estudiante algún mineral, producto agrícola o actividad económica que se extraiga hoy de Antioquia? ¿Cómo ha cambiado la forma de trabajo respecto a la Colonia? Escriba un párrafo comparativo.</p>
+                </div>
+
+                <div class="dua-box">
+                    <h4>Estrategias DUA para esta hora</h4>
+                    <ul>
+                        <li><strong>Representación:</strong> lectura narrativa con datos concretos, tabla comparativa estructurada y fuente primaria contextualizada.</li>
+                        <li><strong>Acción y expresión:</strong> el estudiante puede responder en tabla, párrafo o esquema visual según su fortaleza.</li>
+                        <li><strong>Implicación:</strong> la actividad generadora coloca al estudiante en una situación histórica vivencial, activando la empatía y la curiosidad.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════════ HORA 3 ════════════════ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">3</span>
+                <h2 class="section-title">Instituciones coloniales y su legado local</h2>
+            </div>
+
+            <div class="hour-block">
+                <div class="hour-badge">Hora 3 — 60 min</div>
+                <h3 class="hour-title">Las reglas del juego colonial y lo que quedó de ellas</h3>
+
+                <div class="activity-box">
+                    <span class="activity-label label-intro">Actividad generadora</span>
+                    <h4>¿Quién manda aquí?</h4>
+                    <p>El estudiante debe observar cómo funciona su colegio: hay un rector, coordinadores, docentes, normas de convivencia, sanciones y premios. Ahora imagine que en vez de un colegio, es una colonia española del siglo XVII. Responda:</p>
+                    <ol>
+                        <li>Si el colegio fuera una colonia, ¿quién sería el Rey? ¿Y el gobernador? ¿Y los indígenas?</li>
+                        <li>¿Qué normas del colegio podrían parecerse a las leyes coloniales?</li>
+                        <li>¿Alguna norma del colegio le parece injusta? ¿Cree que en la Colonia había normas injustas también? ¿Cuáles?</li>
+                    </ol>
+                </div>
+
+                <div class="activity-box">
+                    <span class="activity-label label-lectura">Lectura 3</span>
+                    <h4>Las instituciones que gobernaron la Colonia</h4>
+                </div>
+
+                <div class="reading-box">
+                    <p>Para administrar el vasto territorio del Nuevo Reino de Granada, la Corona española creó un complejo entramado de instituciones que regulaban todos los aspectos de la vida colonial: política, justicia, religión, economía y control social.</p>
+                    <p><strong>El Cabildo o Ayuntamiento:</strong> Era el gobierno local de cada ciudad o villa. En Medellín, el Cabildo se estableció poco después de la fundación de la ciudad y estaba compuesto por regidores (concejales), alcaldes ordinarios (que administraban justicia) y otros funcionarios menores. Los miembros del Cabildo eran generalmente los vecinos más ricos e influyentes: españoles y criollos propietarios de tierras y minas. El Cabildo regulaba desde los precios de los alimentos hasta la limpieza de las calles, y era la institución más cercana al ciudadano común.</p>
+                    <p><strong>La Real Audiencia:</strong> Era el máximo tribunal de justicia y también órgano de gobierno. La Real Audiencia de Santafé de Bogotá, creada en 1550, tenía jurisdicción sobre todo el Nuevo Reino de Granada. En asuntos judiciales, resolvía conflictos entre particulares y causas penales graves. En asuntos políticos, podía dar instrucciones a los gobernadores y corregidores. Cuando el Virrey estaba ausente o muerto, la Audiencia asumía el gobierno.</p>
+                    <p><strong>El Virrey:</strong> Representante máximo del Rey en la colonia. El Virrey del Nuevo Reino de Granada (establecido formalmente en 1717, suprimido y restaurado en 1739) concentraba poderes ejecutivos, militares y, en parte, judiciales. Era nombrado directamente por el monarca y respondía ante él.</p>
+                    <p><strong>La Iglesia Católica:</strong> No era solo una institución religiosa, sino un pilar del poder colonial. Los sacerdotes y frailes evangelizaban a los indígenas, administraban parroquias, llevaban registros de bautismos, matrimonios y defunciones (los registros parroquiales son hoy fuentes históricas fundamentales), y ejercían control moral sobre la población. Órdenes como los franciscanos, dominicos y agustinos tuvieron presencia en Antioquia. La Iglesia también cobraba el <strong>diezmo</strong> (el 10% de la producción agrícola y ganadera de cada persona).</p>
+                    <p><strong>El Resguardo indígena:</strong> Era una institución diseñada para "proteger" a los indígenas separándolos en territorios delimitados bajo gobierno propio (con caciques como intermediarios). En la práctica, los resguardos facilitaban el control y la tributación de los indígenas. Muchos resguardos fueron desapareciendo conforme avanzaba la colonización de nuevas tierras.</p>
+                    <p><strong>El legado institucional:</strong> Muchas de estas instituciones dejaron huellas profundas. El Cabildo evolucionó hacia los actuales concejos municipales. La estructura judicial de la Audiencia influyó en el sistema legal colombiano. La Iglesia Católica sigue siendo una institución poderosa en la vida social del país. Y la desigualdad en el acceso al poder político —que en la Colonia favorecía a españoles y criollos— tiene ecos en las desigualdades actuales de representación política.</p>
+                    <div class="reading-source">Adaptado de textos sobre instituciones virreinales para fines educativos.</div>
+                </div>
+
+                <div class="activity-box">
+                    <span class="activity-label label-concepto">Conceptos clave</span>
+                    <h4>Términos esenciales de esta hora</h4>
+                </div>
+
+                <div class="concepts-grid">
+                    <div class="concept-card">
+                        <h5>Cabildo colonial</h5>
+                        <p>Corporación de gobierno local en las ciudades coloniales. Administraba justicia, regulaba el comercio, cuidaba la infraestructura y representaba los intereses de los vecinos principales. Equivalente colonial de un concejo municipal.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h5>Real Audiencia</h5>
+                        <p>Alto tribunal de justicia y órgano asesor de gobierno creado por la Corona. En la Nueva Granada, la Audiencia de Santafé era la máxima autoridad judicial y podía suplir al Virrey en su ausencia.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h5>Corregidor</h5>
+                        <p>Funcionario colonial encargado de administrar justicia y recaudar impuestos en una jurisdicción determinada (corregimiento). Tenía autoridad sobre indígenas y españoles de su demarcación.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h5>Diezmo</h5>
+                        <p>Impuesto eclesiástico equivalente al 10% de la producción agrícola y ganadera, recaudado por la Iglesia con respaldo de la Corona. Financiaba el culto, los sacerdotes y, parcialmente, la Corona.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h5>Resguardo indígena</h5>
+                        <p>Territorio delimitado donde se concentraba a la población indígena bajo gobierno de caciques, con obligación de tributar y prestar servicios a la Corona. Es antecedente del resguardo actual reconocido en la Constitución de 1991.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h5>Evangelización</h5>
+                        <p>Proceso de conversión de los pueblos indígenas al catolicismo, considerado por la Corona como justificación moral de la conquista. Fue llevada a cabo por órdenes religiosas y sacerdotes seculares.</p>
+                    </div>
+                </div>
+
+                <div class="activity-box">
+                    <span class="activity-label label-actividad">Actividad práctica</span>
+                    <h4>Análisis y producción</h4>
+                    <p><strong>Actividad A — Organigrama colonial:</strong> Dibuje un organigrama (diagrama jerárquico) que muestre la estructura de poder en la Colonia, desde el Rey de España hasta el indígena común. Incluya: Rey → Virrey → Real Audiencia → Gobernador → Cabildo → Corregidor → Encomendero → Población general. Asigne a cada nivel una función específica.</p>
+                    <p><strong>Actividad B — Entrevista imaginaria:</strong> Escriba una entrevista corta (5-7 preguntas y respuestas) a un miembro del Cabildo de Medellín en 1700. El estudiante puede elegir si quiere ser el entrevistador o ponerse en el papel del regidor colonial. Las preguntas deben girar en torno a: ¿cómo se tomaban las decisiones?, ¿quiénes tenían voz?, ¿qué problemas enfrentaba la ciudad?</p>
+                    <p><strong>Actividad C — Pasado y presente:</strong> Complete la siguiente tabla comparativa:</p>
+                    <table class="info-table">
+                        <thead>
+                            <tr>
+                                <th>Institución colonial</th>
+                                <th>¿Qué hacía?</th>
+                                <th>¿Qué institución actual le sucedió?</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Cabildo</td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>Real Audiencia</td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>Corregimiento</td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>Resguardo indígena</td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>Diezmo</td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="dua-box">
+                    <h4>Estrategias DUA para esta hora</h4>
+                    <ul>
+                        <li><strong>Representación:</strong> lectura detallada de instituciones complementada con organigrama visual y tabla comparativa para facilitar la comprensión de estructuras abstractas.</li>
+                        <li><strong>Acción y expresión:</strong> el estudiante puede elegir entre producir un diagrama, una entrevista creativa o una tabla analítica.</li>
+                        <li><strong>Implicación:</strong> la analogía con el colegio y la actividad de entrevista conectan lo institucional con lo vivencial.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════════ HORA 4 ════════════════ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">4</span>
+                <h2 class="section-title">Geografía histórica de Antioquia y Medellín</h2>
+            </div>
+
+            <div class="hour-block">
+                <div class="hour-badge">Hora 4 — 60 min</div>
+                <h3 class="hour-title">Montañas, ríos y caminos que formaron una región</h3>
+
+                <div class="activity-box">
+                    <span class="activity-label label-intro">Actividad generadora</span>
+                    <h4>El territorio que habitamos</h4>
+                    <p>El estudiante debe observar el paisaje de su entorno (o recordar un lugar de Antioquia que conozca) y responder:</p>
+                    <ol>
+                        <li>¿El terreno es montañoso, plano o una combinación? ¿Cómo afecta eso a la forma en que se construyen las casas y las calles?</li>
+                        <li>¿Hay un río cerca? ¿Cómo se llama? ¿La gente lo usa para algo hoy?</li>
+                        <li>¿Por qué cree que Medellín se fundó en un valle y no en la montaña?</li>
+                        <li>¿Cómo cree que los indígenas del Valle de Aburrá aprovechaban el río Medellín antes de la llegada de los españoles?</li>
+                    </ol>
+                </div>
+
+                <div class="activity-box">
+                    <span class="activity-label label-lectura">Lectura 4</span>
+                    <h4>La geografía que moldeó la historia antioqueña</h4>
+                </div>
+
+                <div class="reading-box">
+                    <p>Antioquia es una región donde la geografía no es un telón de fondo, sino un actor principal de la historia. Sus montañas, valles y ríos determinaron dónde se fundaron pueblos, cómo se movieron las personas, qué economías se desarrollaron y cómo se formó la identidad de sus habitantes.</p>
+                    <p><strong>El relieve y los pisos térmicos:</strong> Antioquia se caracteriza por un relieve montañoso atravesado por la Cordillera Central de los Andes colombianos. Este relieve genera una variedad de pisos térmicos: desde las tierras cálidas del río Cauca y el Magdalena Medio (donde la temperatura puede superar los 28 °C) hasta los páramos fríos de alturas superiores a 3.000 metros. Cada piso térmico permitió distintas actividades: la ganadería y la agricultura extensiva en tierras templadas y cálidas, el cultivo de café y fríjol en laderas medias, y la minería en zonas montañosas con depósitos aluvionales.</p>
+                    <p><strong>El Valle de Aburrá y la fundación de Medellín:</strong> El Valle de Aburrá, una depresión natural de aproximadamente 60 km de longitud y 4-5 km de anchura, atravesada por el río Medellín (llamado río Aburrá por los indígenas), fue el escenario elegido para la fundación de la ciudad. Los indígenas del valle —nutabes y yamesíes— ya habían aprovechado este espacio como zona de cultivo y paso comercial. En 1616, el teniente Francisco de Campuzano y Pineda fundó oficialmente el "Poblado de San Lorenzo de Aburrá" (actual El Poblado), que luego se trasladó al sitio actual del centro de la ciudad por disposición del godor Juan de Herrera y Vergara en 1675, porque el terreno era más apto para la agricultura y estaba mejor comunicado.</p>
+                    <p><strong>Los ríos como caminos:</strong> En una región tan montañosa, los ríos fueron durante siglos la principal vía de comunicación. El río Cauca conectaba el sur de Antioquia con el Valle del Cauca y el occidente del país. El río Magdalena era la arteria principal del comercio virreinal, conectando el interior del país con la costa Caribe y el puerto de Cartagena. En las zonas mineras, los ríos no solo servían para transportar, sino que el oro se extraía directamente de sus arenas aluviales. Los ríos Porce, Nechí y Sinos fueron fundamentales para la minería colonial.</p>
+                    <p><strong>La colonización antioqueña:</strong> Entre los siglos XVIII y XIX, familias de colonos antioqueños (campesinos mestizos y criollos) emprendieron un proceso de expansión territorial hacia el sur y el occidente, conocido como la <strong>colonización antioqueña</strong>. Siguiendo las montañas y los ríos, fundaron pueblos en lo que hoy son Caldas, Risaralda, Quindío y el norte del Valle del Cauca. Este proceso fue impulsado por la búsqueda de nuevas tierras para agricultura (especialmente el café, que se convirtió en el gran producto del siglo XIX), la presión demográfica y la cultura emprendedora que se atribuye a la región. Los colonos viajaban a lomo de mula por caminos de herradura trazados entre montañas, fundando poblaciones a intervalos regulares.</p>
+                    <p><strong>Medellín como capital:</strong> Aunque inicialmente Santa Fe de Antioquia fue la capital de la provincia, en 1826 la capital se trasladó definitivamente a Medellín, ubicada en un punto más central y con mejores comunicaciones con el oriente y sur de la provincia. El Valle de Aburrá, con su clima templado (promedio de 22 °C), su río y su posición estratégica en la ruta entre el río Magdalena y las minas del norte, se consolidó como el corazón político y económico de Antioquia.</p>
+                    <div class="reading-source">Adaptado de textos de geografía histórica antioqueña para fines educativos.</div>
+                </div>
+
+                <div class="activity-box">
+                    <span class="activity-label label-concepto">Conceptos clave</span>
+                    <h4>Términos esenciales de esta hora</h4>
+                </div>
+
+                <div class="concepts-grid">
+                    <div class="concept-card">
+                        <h5>Pisos térmicos</h5>
+                        <p>Distribución vertical del clima según la altitud: cálido (0-1.000 m), templado (1.000-2.000 m), frío (2.000-3.000 m) y páramo (más de 3.000 m). En Colombia determinan los cultivos, la ganadería y el asentamiento humano.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h5>Colonización antioqueña</h5>
+                        <p>Proceso de expansión territorial de colonos antioqueños hacia el sur (siglos XVIII-XIX), fundando pueblos en Caldas, Risaralda, Quindío y Valle del Cauca. Impulsada por búsqueda de tierras y el cultivo del café.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h5>Geografía histórica</h5>
+                        <p>Disciplina que estudia cómo el territorio (montañas, ríos, climas) influye en los procesos históricos: fundación de ciudades, rutas comerciales, guerras y desarrollo económico.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h5>Valle de Aburrá</h5>
+                        <p>Depresión natural en la Cordillera Central, atravesada por el río Medellín. Ha sido habitado desde tiempos prehispánicos y es hoy el área metropolitana más grande de Antioquia (más de 3,5 millones de habitantes).</p>
+                    </div>
+                    <div class="concept-card">
+                        <h5>Aluvial (minería)</h5>
+                        <p>Tipo de depósito minero donde el oro se encuentra en arenas y gravas de ríos y quebradas. Se extrae mediante bateo o desviación de cauces. Fue el método principal de la minería colonial antioqueña.</p>
+                    </div>
+                    <div class="concept-card">
+                        <h5>Cordillera Central</h5>
+                        <p>Una de las tres ramas de los Andes colombianos. Atraviesa Antioquia de sur a norte, determinando su relieve, clima, hidrografía y los patrones de asentamiento humano.</p>
+                    </div>
+                </div>
+
+                <div class="activity-box">
+                    <span class="activity-label label-actividad">Actividad práctica</span>
+                    <h4>Análisis y producción</h4>
+                    <p><strong>Actividad A — Mapa conceptual geográfico:</strong> Elabore un mapa conceptual que relacione: Cordillera Central → Pisos térmicos → Actividades económicas coloniales → Fundación de ciudades → Identidad regional. Use flechas y conectores para mostrar relaciones de causa-efecto.</p>
+                    <p><strong>Actividad B — Análisis de rutas:</strong> Imagine que es un colono antioqueño del siglo XVIII que viaja desde Santa Fe de Antioquia hasta lo que hoy es Manizales. Escriba un diario de viaje (mínimo 8 líneas) describiendo: el paisaje que ve, los obstáculos geográficos que enfrenta, los ríos que cruza, el clima que experimenta y los alimentos que lleva.</p>
+                    <p><strong>Actividad C — Geografía y desigualdad:</strong> Responda las siguientes preguntas en un párrafo argumentativo:</p>
+                    <ul>
+                        <li>¿Por qué las ciudades de Antioquia se fundaron principalmente en valles y no en las cumbres de las montañas?</li>
+                        <li>¿De qué manera la geografía montañosa de Antioquia influyó en que sus habitantes desarrollaran una cultura de emprendimiento y trabajo?</li>
+                        <li>¿Cómo afectó el río Medellín al crecimiento de la ciudad? ¿Qué problemas ambientales tiene hoy el río?</li>
+                    </ul>
+                </div>
+
+                <div class="dua-box">
+                    <h4>Estrategias DUA para esta hora</h4>
+                    <ul>
+                        <li><strong>Representación:</strong> lectura descriptiva con referencias geográficas concretas, mapa conceptual visual y análisis de rutas espacial.</li>
+                        <li><strong>Acción y expresión:</strong> el estudiante puede producir un mapa conceptual, un diario creativo o un ensayo argumentativo según sus fortalezas.</li>
+                        <li><strong>Implicación:</strong> la actividad generadora parte de la observación directa del entorno del estudiante, haciendo tangible lo geográfico.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ════════════════ SÍNTESIS FINAL ════════════════ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">5</span>
+                <h2 class="section-title">Síntesis y cierre de la guía</h2>
+            </div>
+
+            <div class="activity-box">
+                <span class="activity-label label-reflexion">Reflexión de cierre</span>
+                <h4>¿Qué aprendimos y por qué importa?</h4>
+                <p>Antes de presentar la prueba, el estudiante debe dedicar 10 minutos a responder las siguientes preguntas de síntesis en su cuaderno:</p>
+                <ol>
+                    <li>¿Cuál es la relación entre el mestizaje colonial y la identidad de los antioqueños actuales?</li>
+                    <li>¿De qué manera la minería de oro colonial transformó la organización social y territorial de Antioquia?</li>
+                    <li>¿Qué instituciones coloniales siguen existiendo hoy bajo otra forma? Dé al menos dos ejemplos.</li>
+                    <li>¿Por qué la geografía de Antioquia (montañas, ríos, valles) fue determinante en la historia de la región?</li>
+                    <li>¿Qué aspecto de la Colonia le parece más importante para entender la Colombia de hoy? Argumente su respuesta.</li>
+                </ol>
+            </div>
+
+            <div class="dua-box">
+                <h4>Nota sobre el Diseño Universal para el Aprendizaje</h4>
+                <p>A lo largo de esta guía se ofrecieron múltiples formas de representar la información (textos, tablas, esquemas, líneas de tiempo), diversas opciones para que el estudiante exprese su comprensión (escritos, mapas, entrevistas, diarios, tablas) y actividades que conectan el contenido histórico con la experiencia personal del estudiante. Si algún estudiante necesita adaptaciones adicionales, se recomienda conversar con el docente para ajustar las actividades a sus necesidades específicas.</p>
+            </div>
+        </section>
+
+        <!-- ════════════════ PRUEBA ════════════════ -->
+        <section class="test-section">
+            <div class="test-header">
+                <h2>Evaluación de competencias</h2>
+                <p>Prueba de selección múltiple con única respuesta — Nivel de dificultad: DIFÍCIL</p>
+                <p style="margin-top: 4px; font-size: 12px; opacity: 0.6;">5 preguntas · Cada pregunta incluye un texto de contexto del cual se deriva la consigna</p>
+            </div>
+
+            <!-- Pregunta 1 -->
+            <div class="test-question">
+                <div class="test-q-number">1</div>
+                <div class="test-context">
+                    <em>"En las minas de Buriticá, durante el siglo XVII, los trabajadores africanos esclavizados eran obligados a sumergirse en los ríos para extraer arena aurífera. Los encomenderos argumentaban ante la Real Audiencia que los indígenas no resistían el trabajo minero por su 'fragilidad natural', mientras que los negros eran 'más aptos para el laboreo'. Los indígenas, por su parte, eran redistribuidos en resguardos para facilitar su tributación y evangelización."</em>
+                </div>
+                <div class="test-q-text">A partir del texto anterior, se puede concluir que la organización del trabajo colonial en las minas de Antioquia respondía a una lógica en la cual:</div>
+                <ul class="test-options">
+                    <li><span class="option-letter">a)</span> La Corona protegía a los indígenas mediante los resguardos porque reconocía sus derechos territoriales ancestrales.</li>
+                    <li><span class="option-letter">b)</span> Los argumentos sobre la "aptitud" de cada grupo racial justificaban la distribución desigual del trabajo forzado y servían como mecanismo de control social.</li>
+                    <li><span class="option-letter">c)</span> Los encomenderos preferían el trabajo indígena al africano porque los indígenas conocían mejor el territorio.</li>
+                    <li><span class="option-letter">d)</span> La esclavitud africana en las minas fue un fenómeno menor comparado con la mita indígena en Antioquia.</li>
+                </ul>
+            </div>
+
+            <!-- Pregunta 2 -->
+            <div class="test-question">
+                <div class="test-q-number">2</div>
+                <div class="test-context">
+                    <em>"En 1675, el gobernador Juan de Herrera y Vergara ordenó el traslado del poblado de San Lorenzo de Aburrá (fundado en 1616 en lo que hoy es El Poblado) hacia un nuevo emplazamiento en el centro del Valle de Aburrá. Las razones aducidas fueron la mejor calidad de los suelos para la agricultura, la cercanía al río para el abastecimiento de agua y una posición más central que facilitaba la comunicación con los pueblos del norte y oriente de la provincia."</em>
+                </div>
+                <div class="test-q-text">El traslado de la fundación de Medellín, descrito en el texto, evidencia que en la Colonia la ubicación de un poblado estaba determinada principalmente por:</div>
+                <ul class="test-options">
+                    <li><span class="option-letter">a)</span> La decisión arbitraria del gobernador, sin consideraciones geográficas ni económicas.</li>
+                    <li><span class="option-letter">b)</span> La cercanía a los puertos marítimos para facilitar el comercio con España.</li>
+                    <li><span class="option-letter">c)</span> Criterios de productividad agrícola, acceso a recursos hídricos y conectividad territorial con las zonas de producción minera y agrícola.</li>
+                    <li><span class="option-letter">d)</span> La necesidad de alejarse de los pueblos indígenas para evitar conflictos armados.</li>
+                </ul>
+            </div>
+
+            <!-- Pregunta 3 -->
+            <div class="test-question">
+                <div class="test-q-number">3</div>
+                <div class="test-context">
+                    <em>"El Cabildo de Medellín, en una sesión de 1720, discutió el precio máximo del maíz y la panela en el mercado local. Los regidores —todos propietarios de tierras y algunos dueños de esclavos— debatieron si el alza se debía a la sequía o al acaparamiento de los aviadores. Un fraile franciscano asistió a la sesión para recordarles que el diezmo debía cobrarse incluso sobre las cosechas destinadas al autoconsumo de los indígenas del resguardo de Itagüí."</em>
+                </div>
+                <div class="test-q-text">El fragmento anterior ilustra de manera más completa que el Cabildo colonial en Medellín funcionaba como una institución donde:</div>
+                <ul class="test-options">
+                    <li><span class="option-letter">a)</span> Todos los habitantes de la ciudad, incluidos indígenas y mestizos, tenían representación directa y voto en las decisiones.</li>
+                    <li><span class="option-letter">b)</span> El poder económico, político y religioso se concentraban en una élite reducida que regulaba la vida de toda la población, incluidos los pueblos indígenas de los resguardos aledaños.</li>
+                    <li><span class="option-letter">c)</span> La Iglesia Católica no tenía injerencia en las decisiones económicas del gobierno local.</li>
+                    <li><span class="option-letter">d)</span> Los aviadores eran los únicos con derecho a participar en las sesiones del Cabildo.</li>
+                </ul>
+            </div>
+
+            <!-- Pregunta 4 -->
+            <div class="test-question">
+                <div class="test-q-number">4</div>
+                <div class="test-context">
+                    <em>"El sistema de castas colonial clasificaba a los habitantes del Nuevo Reino de Granada en una jerarquía rígida: españoles peninsulares, criollos, mestizos, mulatos, zambos, indígenas y negros. Sin embargo, en la práctica antioqueña del siglo XVIII, las fronteras entre categorías eran porosas: un mestizo próspero podía comprar una 'cédula de gracias al sacar' que lo clasificaba como español, y los mestizos empobrecidos eran frecuentemente confundidos con indígenas en los registros parroquiales."</em>
+                </div>
+                <div class="test-q-text">Lo que el texto revela sobre el sistema de castas en la práctica colonial antioqueña es que:</div>
+                <ul class="test-options">
+                    <li><span class="option-letter">a)</span> El sistema de castas no existió realmente en Antioquia y fue solo una clasificación teórica de los funcionarios de la Corona.</li>
+                    <li><span class="option-letter">b)</span> La clasificación racial era absoluta y no podía modificarse bajo ninguna circunstancia en la Colonia.</li>
+                    <li><span class="option-letter">c)</span> Aunque la clasificación oficial era rígida, en la práctica la movilidad social y la ambigüedad racial permitían cierta permeabilidad, lo que muestra la distancia entre la teoría institucional y la realidad cotidiana.</li>
+                    <li><span class="option-letter">d)</span> Los criollos y los peninsulares eran tratados exactamente igual en todos los aspectos de la vida colonial.</li>
+                </ul>
+            </div>
+
+            <!-- Pregunta 5 -->
+            <div class="test-question">
+                <div class="test-q-number">5</div>
+                <div class="test-context">
+                    <em>"Entre 1750 y 1850, miles de familias antioqueñas emprendieron la llamada 'colonización antioqueña', avanzando desde el norte de Antioquia hacia el sur a lo largo de la Cordillera Central. Viajaban en recuas de mulas por caminos de herradura, fundando pueblos cada cierta distancia. El café se convirtió en el cultivo principal de las nuevas tierras colonizadas, y las ciudades que fundaron —Manizales, Pereira, Armenia— crecieron alrededor de estaciones de paso y mercados agrícolas."</em>
+                </div>
+                <div class="test-q-text">A partir del texto, se puede afirmar que la colonización antioqueña fue un proceso en el cual la geografía andina cumplió el papel de:</div>
+                <ul class="test-options">
+                    <li><span class="option-letter">a)</span> Obstáculo insuperable que impidió por completo la expansión territorial de los colonos antioqueños.</li>
+                    <li><span class="option-letter">b)</span> Escenario determinante que, al ofrecer pisos térmicos aptos para el café y rutas naturales a lo largo de las montañas, orientó la dirección del proceso colonizador, la fundación de ciudades y el modelo económico de la nueva región.</li>
+                    <li><span class="option-letter">c)</span> Elemento irrelevante, ya que la colonización fue impulsada únicamente por decisiones políticas de la Corona española.</li>
+                    <li><span class="option-letter">d)</span> Factor que solo influyó en el clima, pero no en la ubicación de las ciudades ni en el tipo de economías desarrolladas.</li>
+                </ul>
+            </div>
+
+            <!-- Respuestas -->
+            <div class="activity-box" style="background: #f8f5f0; border: 2px dashed var(--border-strong); margin-top: 30px;">
+                <span class="activity-label" style="background: #e8e4dc; color: #5a5550;">Clave de respuestas</span>
+                <h4>Respuestas correctas (para uso del docente)</h4>
+                <table class="info-table">
+                    <thead>
+                        <tr>
+                            <th>Pregunta</th>
+                            <th>Respuesta</th>
+                            <th>Justificación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1</strong></td>
+                            <td><strong>b)</strong></td>
+                            <td>El texto muestra cómo los argumentos de "aptitud racial" funcionaban como justificación ideológica para distribuir el trabajo forzado de manera desigual, manteniendo el control social.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2</strong></td>
+                            <td><strong>c)</strong></td>
+                            <td>El texto menciona explícitamente calidad de suelos (agricultura), acceso al río (agua) y posición central (conectividad) como criterios geográfico-económicos del traslado.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3</strong></td>
+                            <td><strong>b)</strong></td>
+                            <td>El fragmento muestra la convergencia de poder económico (regidores propietarios), político (decisión sobre precios) y religioso (fraile cobrando diezmo) en una élite que controlaba incluso a los indígenas del resguardo.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4</strong></td>
+                            <td><strong>c)</strong></td>
+                            <td>El texto evidencia que existía una distancia entre la clasificación oficial (rígida) y la realidad cotidiana (permeable), donde el dinero y la apariencia permitían cierta movilidad.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5</strong></td>
+                            <td><strong>b)</strong></td>
+                            <td>El texto describe cómo la Cordillera Central proporcionó tanto las rutas naturales (caminos de herradura) como los pisos térmicos adecuados para el café, determinando la dirección, el ritmo y la economía de la colonización.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ════════════════ FOOTER ════════════════ -->
+    <footer class="doc-footer">
+        <p>
+            <strong>Institución Educativa Rafael Uribe Uribe</strong><br>
+            Área de Ciencias Sociales · Grado 8.°<br>
+            Docente: Carlos Andrés Caro Taborda<br>
+            Guía de estudio autónomo — 4 horas · Diseño Universal para el Aprendizaje (DUA)<br>
+            <span style="opacity: 0.5; font-size: 10px; margin-top: 8px; display: inline-block;">Elaborada para fines pedagógicos · 2025</span>
+        </p>
+    </footer>
+
+</div>
+
+</body>
+</html>
